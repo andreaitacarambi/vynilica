@@ -1,0 +1,8 @@
+# Credenciais reais: nunca vão para o repositório (o modelo é config/config.example.php)
+config/config.php
+
+# Ficheiros do editor e do sistema
+.vscode/
+Thumbs.db
+.DS_Store
+*.log
