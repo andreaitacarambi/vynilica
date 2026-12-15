@@ -11,5 +11,8 @@ require_once __DIR__ . '/sessao.php';
 require_once __DIR__ . '/csrf.php';
 require_once __DIR__ . '/flash.php';
 require_once __DIR__ . '/validacao.php';
+require_once __DIR__ . '/email.php';
+require_once __DIR__ . '/dados/utilizadores.php';
+require_once __DIR__ . '/dados/tokens.php';
 
 iniciar_sessao();
