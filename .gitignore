@@ -6,3 +6,5 @@ config/config.php
 Thumbs.db
 .DS_Store
 *.log
+# Emails registados em local (contêm links de teste)
+logs/
