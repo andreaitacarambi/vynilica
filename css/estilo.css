@@ -1,0 +1,71 @@
+
+:root {
+    --fundo: #061820;
+    --superficie: #0c2733;
+    --borda: #1d4152;
+    --texto: #f3ead7;
+    --texto-suave: #9fb0b5;
+    --dourado: #b8975a;
+    --cobre: #d9763a;
+    --erro: #e0705a;
+    --sucesso: #7cc08b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+}
+
+a { color: var(--dourado); }
+a:hover { color: var(--cobre); }
+
+.contentor { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 1rem; }
+
+/* Topo */
+.topo { background: var(--fundo); border-bottom: 1px solid var(--borda); }
+.topo .contentor { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.marca img { display: block; height: 56px; width: auto; }
+.menu { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.menu a { text-decoration: none; }
+.menu .saudacao { color: var(--texto-suave); }
+.form-inline { display: inline; margin: 0; }
+
+main { padding: 1.5rem 1rem 3rem; min-height: 60vh; }
+h1, h2 { font-weight: 600; letter-spacing: .02em; }
+h1 { color: var(--texto); border-bottom: 2px solid var(--cobre); display: inline-block; padding-bottom: .25rem; }
+
+/* Cartões e formulários */
+.cartao { background: var(--superficie); border: 1px solid var(--borda); border-radius: 8px; padding: 1.5rem; max-width: 460px; }
+label { display: block; margin: 1rem 0 .25rem; color: var(--texto-suave); }
+input[type="text"], input[type="email"], input[type="password"], input[type="number"], select, textarea {
+    width: 100%; padding: .6rem .7rem; background: var(--fundo); color: var(--texto);
+    border: 1px solid var(--borda); border-radius: 6px; font: inherit;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--dourado); border-color: var(--dourado); }
+
+.botao, button {
+    display: inline-block; margin-top: 1.25rem; padding: .6rem 1.2rem; cursor: pointer;
+    background: var(--cobre); color: #1a0d05; border: 0; border-radius: 6px; font: inherit; font-weight: 600; text-decoration: none;
+}
+.botao:hover, button:hover { background: var(--dourado); color: #1a0d05; }
+.menu button { margin: 0; padding: .3rem .8rem; background: transparent; color: var(--dourado); border: 1px solid var(--dourado); }
+.menu button:hover { background: var(--dourado); color: #1a0d05; }
+
+/* Mensagens */
+.flash { padding: .75rem 1rem; border-radius: 6px; margin: 1rem 0; border: 1px solid; }
+.flash ul { margin: 0; padding-left: 1.2rem; }
+.flash-sucesso { color: var(--sucesso); border-color: var(--sucesso); background: rgba(124, 192, 139, .08); }
+.flash-erro { color: var(--erro); border-color: var(--erro); background: rgba(224, 112, 90, .08); }
+.flash-info { color: var(--dourado); border-color: var(--dourado); background: rgba(184, 151, 90, .08); }
+
+/* Rodapé */
+.rodape { border-top: 1px solid var(--borda);
+color: var(--texto-suave); 
+text-align: center; 
+padding: 1rem; 
+font-size: .9rem; }
