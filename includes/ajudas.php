@@ -46,3 +46,26 @@ function ip_cliente(): string
 {
     return $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
 }
+
+
+/** True quando o site corre em localhost (XAMPP). */
+function em_local(): bool
+{
+    return in_array($_SERVER['SERVER_NAME'] ?? '', ['localhost', '127.0.0.1'], true);
+}
+
+/** URL completo, usado nos links enviados por email. */
+function url_absoluta(string $caminho = ''): string
+{
+    $https  = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+    $porta  = (int) ($_SERVER['SERVER_PORT'] ?? ($https ? 443 : 80));
+    $sufixo = (($porta === 80 && !$https) || ($porta === 443 && $https)) ? '' : ':' . $porta;
+    return ($https ? 'https' : 'http') . '://' . ($_SERVER['SERVER_NAME'] ?? 'localhost') . $sufixo . url($caminho);
+}
+
+/** Valor de um campo POST como texto (devolve '' se não existir ou se vier como array). */
+function post(string $campo): string
+{
+    $valor = $_POST[$campo] ?? '';
+    return is_string($valor) ? $valor : '';
+}
