@@ -1,7 +1,5 @@
 <?php
-/*
- * ajudas.php — funções pequenas usadas em todas as páginas
- */
+
 if (!defined('VYNILICA')) {
     http_response_code(403);
     exit('Acesso negado.');

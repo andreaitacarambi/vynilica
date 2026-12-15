@@ -1,7 +1,5 @@
 <?php
-/*
- * sessao.php — sessões seguras e controlo de acesso
- */
+
 if (!defined('VYNILICA')) {
     http_response_code(403);
     exit('Acesso negado.');
@@ -45,7 +43,6 @@ function e_admin(): bool
 
 /**
  * Regista o utilizador na sessão depois de o login estar validado.
- * session_regenerate_id(true) gera um ID novo e apaga o antigo (evita fixação de sessão).
  */
 function iniciar_login(array $utilizador): void
 {

@@ -1,8 +1,5 @@
 <?php
-/*
- * flash.php — mensagens que sobrevivem a um redirecionamento (padrão Post/Redirect/Get)
- * Ex.: guardar "Registo efetuado" e redirecionar; a página seguinte mostra-a uma só vez.
- */
+
 if (!defined('VYNILICA')) {
     http_response_code(403);
     exit('Acesso negado.');

@@ -1,8 +1,5 @@
 <?php
-/*
- * validacao.php — limpeza e validação das entradas dos formulários (no servidor)
- * As funções validar_* devolvem a mensagem de erro, ou null se estiver tudo certo.
- */
+
 if (!defined('VYNILICA')) {
     http_response_code(403);
     exit('Acesso negado.');
@@ -41,7 +38,7 @@ function validar_password(string $password): ?string
     if (strlen($password) < 8) {
         return 'A palavra-passe deve ter pelo menos 8 caracteres.';
     }
-    if (strlen($password) > 72) {   // limite do algoritmo bcrypt
+    if (strlen($password) > 72) {
         return 'A palavra-passe não pode ter mais de 72 caracteres.';
     }
     if (!preg_match('/\p{L}/u', $password) || !preg_match('/[0-9]/', $password)) {

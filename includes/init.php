@@ -1,11 +1,5 @@
 <?php
-/*
- * init.php — arranque comum. Cada página pública começa com:
- *     <?php
- *     define('VYNILICA', true);
- *     require_once __DIR__ . '/includes/init.php';     (em admin/: '/../includes/init.php')
- * Depois disto a página tem: $pdo, sessão iniciada e todas as funções auxiliares.
- */
+
 if (!defined('VYNILICA')) {
     http_response_code(403);
     exit('Acesso negado.');

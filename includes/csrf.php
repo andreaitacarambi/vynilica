@@ -1,8 +1,5 @@
 <?php
-/*
- * csrf.php — proteção contra CSRF (pedidos forjados a partir de outros sites)
- * Cada sessão tem um token secreto. Os formulários enviam-no e o servidor confirma-o.
- */
+
 if (!defined('VYNILICA')) {
     http_response_code(403);
     exit('Acesso negado.');
@@ -23,7 +20,7 @@ function csrf_campo(): string
     return '<input type="hidden" name="csrf_token" value="' . e(csrf_token()) . '">';
 }
 
-/** True se o token enviado coincide com o da sessão (comparação segura contra timing). */
+/** True se o token enviado coincide com o da sessão. */
 function csrf_validar(): bool
 {
     $enviado = $_POST['csrf_token'] ?? '';
