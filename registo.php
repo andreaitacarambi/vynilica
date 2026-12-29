@@ -15,10 +15,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $nome        = limpar_texto(post('nome'));
     $email       = normalizar_email(post('email'));
-    $password    = post('password');
+    $password    = post('password');      // as palavras-passe não se limpam nem se cortam
     $confirmacao = post('confirmacao');
 
-    // 1. Validar no servidor 
+    // 1. Validar no servidor (o HTML do browser não chega: pode ser contornado)
     foreach ([validar_nome($nome), validar_email($email), validar_password($password)] as $erro) {
         if ($erro !== null) {
             $erros[] = $erro;
@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
             }
-            if ($ex->getCode() === '23000') {   // violação do UNIQUE
+            if ($ex->getCode() === '23000') {   // violação do UNIQUE: o mesmo email chegou em simultâneo
                 $erros[] = 'Já existe uma conta com este email.';
             } else {
                 error_log('Erro no registo: ' . $ex->getMessage());
@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // 3. Enviar o email de confirmação e redirecionar (Post/Redirect/Get)
+    // 3. Enviar o email de confirmação e redirecionar 
     if (!$erros) {
         $link  = url_absoluta('confirmar_email.php?token=' . $token);
         $corpo = '<p>Olá ' . e($nome) . ',</p>'
@@ -70,9 +70,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $titulo_pagina = 'Criar conta';
 require __DIR__ . '/includes/cabecalho.php';
 ?>
-<h1>Criar conta</h1>
+<section class="cartao cartao-formulario">
+    <p class="eyebrow">Junta-te ao acervo</p>
+    <h1>Criar conta</h1>
 
-<section class="cartao">
     <?php if ($erros): ?>
         <div class="flash flash-erro">
             <ul>
@@ -93,13 +94,17 @@ require __DIR__ . '/includes/cabecalho.php';
         <input type="email" id="email" name="email" maxlength="120" required value="<?= e($email) ?>">
 
         <label for="password">Palavra-passe</label>
-        <input type="password" id="password" name="password" minlength="8" maxlength="72" required autocomplete="new-password">
+        <div class="campo-password">
+            <input type="password" id="password" name="password" minlength="8" maxlength="72" required autocomplete="new-password">
+        </div>
 
         <label for="confirmacao">Repetir palavra-passe</label>
-        <input type="password" id="confirmacao" name="confirmacao" minlength="8" maxlength="72" required autocomplete="new-password">
+        <div class="campo-password">
+            <input type="password" id="confirmacao" name="confirmacao" minlength="8" maxlength="72" required autocomplete="new-password">
+        </div>
 
-        <button type="submit">Criar conta</button>
+        <button type="submit" class="botao-largo">Criar conta</button>
     </form>
-    <p>Já tens conta? <a href="<?= e(url('login.php')) ?>">Entrar</a></p>
+    <p class="nota">Já tens conta? <a href="<?= e(url('login.php')) ?>">Entrar</a></p>
 </section>
 <?php require __DIR__ . '/includes/rodape.php'; ?>
