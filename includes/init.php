@@ -14,5 +14,8 @@ require_once __DIR__ . '/validacao.php';
 require_once __DIR__ . '/email.php';
 require_once __DIR__ . '/dados/utilizadores.php';
 require_once __DIR__ . '/dados/tokens.php';
+require_once __DIR__ . '/dados/tentativas.php';
+require_once __DIR__ . '/dados/artigos.php';
+require_once __DIR__ . '/componentes.php';
 
 iniciar_sessao();
