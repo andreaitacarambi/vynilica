@@ -83,5 +83,7 @@ require __DIR__ . '/includes/cabecalho.php';
         <button type="submit" class="botao-largo">Entrar</button>
     </form>
     <p class="nota">Ainda não tens conta? <a href="<?= e(url('registo.php')) ?>">Criar conta</a></p>
+    <p class="nota"><a href="<?= e(url('recuperar_password.php')) ?>">Esqueceste a palavra-passe?</a></p>
+    <p class="nota">Não recebeste o email de confirmação? <a href="<?= e(url('reenviar_confirmacao.php')) ?>">Reenviar</a></p>
 </section>
 <?php require __DIR__ . '/includes/rodape.php'; ?>
