@@ -24,3 +24,16 @@ function criar_utilizador(PDO $pdo, string $nome, string $email, string $passwor
     $st->execute([$nome, $email, $passwordHash]);
     return (int) $pdo->lastInsertId();
 }
+
+/**
+ * Guarda uma palavra-passe nova (já com hash). Quem consegue redefinir a palavra-passe
+ * recebeu o email, por isso o endereço fica também confirmado.
+ */
+function atualizar_password(PDO $pdo, int $utilizadorId, string $passwordHash): void
+{
+    $pdo->prepare(
+        'UPDATE utilizadores
+         SET password_hash = ?, email_confirmado_em = COALESCE(email_confirmado_em, NOW())
+         WHERE id = ?'
+    )->execute([$passwordHash, $utilizadorId]);
+}

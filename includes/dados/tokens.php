@@ -32,3 +32,24 @@ function token_consumir(PDO $pdo, string $token, string $tipo): ?int
     $pdo->prepare('UPDATE tokens SET usado_em = NOW() WHERE id = ?')->execute([$linha['id']]);
     return (int) $linha['utilizador_id'];
 }
+
+
+/** True se o token existe, é do tipo certo, não foi usado e não expirou (sem o consumir). */
+function token_valido(PDO $pdo, string $token, string $tipo): bool
+{
+    $st = $pdo->prepare(
+        'SELECT 1 FROM tokens
+         WHERE token_hash = ? AND tipo = ? AND usado_em IS NULL AND expira_em > NOW()'
+    );
+    $st->execute([hash('sha256', $token), $tipo]);
+    return $st->fetchColumn() !== false;
+}
+
+/** Anula os tokens ainda por usar deste utilizador e tipo: só o último link pedido fica válido. */
+function token_invalidar_pendentes(PDO $pdo, int $utilizadorId, string $tipo): void
+{
+    $pdo->prepare(
+        'UPDATE tokens SET usado_em = NOW()
+         WHERE utilizador_id = ? AND tipo = ? AND usado_em IS NULL'
+    )->execute([$utilizadorId, $tipo]);
+}
