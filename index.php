@@ -14,6 +14,7 @@ require __DIR__ . '/includes/cabecalho.php';
         <p class="hero-sub">Aqui podes mergulhar no mundo dos vinis clássicos e inesquecíveis.</p>
         <div class="hero-acoes">
             <a class="botao" href="#destaques">Ver raridades</a>
+            <a class="botao botao-secundario" href="<?= e(url('catalogo.php')) ?>">Explorar catálogo</a>
             <?php if (!esta_autenticado()): ?>
                 <a class="botao botao-secundario" href="<?= e(url('registo.php')) ?>">Criar conta</a>
             <?php endif; ?>
@@ -34,7 +35,7 @@ require __DIR__ . '/includes/cabecalho.php';
                         <div class="slide-capa"><?= capa_vinil($a) ?></div>
                         <div class="slide-info">
                             <span class="selo">Raridade</span>
-                            <h3><?= e($a['titulo']) ?></h3>
+                            <h3><a class="link-titulo" href="<?= e(url('artigo.php?id=' . (int) $a['id'])) ?>"><?= e($a['titulo']) ?></a></h3>
                             <p class="slide-artista">
                                 <?= e($a['artista']) ?><?php if ($a['ano_edicao']): ?> · <?= (int) $a['ano_edicao'] ?><?php endif; ?>
                             </p>
