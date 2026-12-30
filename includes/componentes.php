@@ -7,6 +7,7 @@ if (!defined('VYNILICA')) {
     exit('Acesso negado.');
 }
 
+/** 1234.5 -> "1.234,50 €" */
 function formatar_preco(string|float $valor): string
 {
     return number_format((float) $valor, 2, ',', '.') . ' €';
@@ -47,4 +48,15 @@ function capa_vinil(array $artigo): string
         . '<text x="100" y="110" text-anchor="middle" font-size="30" font-family="Georgia, serif" fill="#1a0d05">' . $inicial . '</text>'
         . '<circle cx="100" cy="100" r="3.5" fill="#061820"/>'
         . '</svg>';
+}
+
+/** Texto legível do estado de disponibilidade de um vinil. */
+function rotulo_disponibilidade(string $disponibilidade): string
+{
+    return match ($disponibilidade) {
+        'disponivel' => 'Disponível',
+        'reservado'  => 'Reservado',
+        'vendido'    => 'Vendido',
+        default      => $disponibilidade,
+    };
 }
