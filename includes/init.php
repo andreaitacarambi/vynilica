@@ -17,5 +17,6 @@ require_once __DIR__ . '/dados/tokens.php';
 require_once __DIR__ . '/dados/tentativas.php';
 require_once __DIR__ . '/dados/artigos.php';
 require_once __DIR__ . '/componentes.php';
+require_once __DIR__ . '/carrinho.php';
 
 iniciar_sessao();
