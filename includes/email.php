@@ -22,8 +22,18 @@ function enviarMail(string $para, string $assunto, string $corpoHtml): bool
         return file_put_contents($pasta . '/emails.log', $texto, FILE_APPEND | LOCK_EX) !== false;
     }
 
-    // Hospedagem: SMTP ainda não configurado. Não se regista o email num ficheiro
-    // público, porque contém links com tokens.
-    error_log('enviarMail: SMTP não configurado; email para ' . $para . ' não foi enviado.');
-    return false;
+    // Hospedagem: usa mail() enquanto o SMTP (PHPMailer) não estiver configurado.
+    // O remetente pode ser fixado em config.php com define('MAIL_REMETENTE', 'caixa@dominio').
+    $dominio   = preg_replace('/^www\./', '', $_SERVER['SERVER_NAME'] ?? 'localhost');
+    $remetente = defined('MAIL_REMETENTE') ? MAIL_REMETENTE : 'no-reply@' . $dominio;
+    $assunto   = str_replace(["\r", "\n"], ' ', $assunto);   // evita injeção de cabeçalhos
+    $cabecalhos = "MIME-Version: 1.0\r\n"
+        . "Content-Type: text/html; charset=UTF-8\r\n"
+        . 'From: ' . mb_encode_mimeheader(NOME_SITE, 'UTF-8') . ' <' . $remetente . ">\r\n";
+
+    $enviado = mail($para, mb_encode_mimeheader($assunto, 'UTF-8'), $corpoHtml, $cabecalhos);
+    if (!$enviado) {
+        error_log('enviarMail: mail() falhou para ' . $para);
+    }
+    return $enviado;
 }
