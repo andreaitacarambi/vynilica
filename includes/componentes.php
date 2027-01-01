@@ -60,3 +60,15 @@ function rotulo_disponibilidade(string $disponibilidade): string
         default      => $disponibilidade,
     };
 }
+
+/** Texto legível do estado de uma encomenda. */
+function rotulo_estado_encomenda(string $estado): string
+{
+    return match ($estado) {
+        'pendente' => 'A aguardar pagamento',
+        'paga'     => 'Paga',
+        'falhada'  => 'Pagamento falhado',
+        'expirada' => 'Expirada',
+        default    => $estado,
+    };
+}

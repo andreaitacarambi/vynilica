@@ -37,3 +37,12 @@ function atualizar_password(PDO $pdo, int $utilizadorId, string $passwordHash): 
          WHERE id = ?'
     )->execute([$passwordHash, $utilizadorId]);
 }
+
+/** Utilizador pelo id, ou null se não existir. */
+function utilizador_por_id(PDO $pdo, int $id): ?array
+{
+    $st = $pdo->prepare('SELECT id, nome, email, perfil, email_confirmado_em FROM utilizadores WHERE id = ?');
+    $st->execute([$id]);
+    $linha = $st->fetch();
+    return $linha ?: null;
+}

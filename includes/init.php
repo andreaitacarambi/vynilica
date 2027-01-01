@@ -18,5 +18,17 @@ require_once __DIR__ . '/dados/tentativas.php';
 require_once __DIR__ . '/dados/artigos.php';
 require_once __DIR__ . '/componentes.php';
 require_once __DIR__ . '/carrinho.php';
+require_once __DIR__ . '/stripe.php';
+require_once __DIR__ . '/dados/encomendas.php';
 
-iniciar_sessao();
+// O webhook do Stripe não usa sessão (não há browser nem cookies)
+if (!defined('SEM_SESSAO')) {
+    iniciar_sessao();
+}
+
+// Liberta as reservas vencidas. O cron.php faz o mesmo, mas assim a expiração não depende só do cron.
+try {
+    encomendas_expirar_vencidas($pdo);
+} catch (Throwable $ex) {
+    error_log('Erro ao expirar encomendas: ' . $ex->getMessage());
+}
