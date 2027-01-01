@@ -26,9 +26,10 @@ if (!defined('SEM_SESSAO')) {
     iniciar_sessao();
 }
 
-// Liberta as reservas vencidas. O cron.php faz o mesmo, mas assim a expiração não depende só do cron.
-try {
-    encomendas_expirar_vencidas($pdo);
-} catch (Throwable $ex) {
-    error_log('Erro ao expirar encomendas: ' . $ex->getMessage());
+if (!defined('SEM_EXPIRACAO_AUTOMATICA')) {
+    try {
+        encomendas_expirar_vencidas($pdo);
+    } catch (Throwable $ex) {
+        error_log('Erro ao expirar encomendas: ' . $ex->getMessage());
+    }
 }

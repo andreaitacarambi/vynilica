@@ -39,3 +39,4 @@ date_default_timezone_set('Europe/Lisbon');
 // Pagamentos (Stripe, MODO DE TESTE). As chaves ficam só neste ficheiro, nunca no repositório.
 define('STRIPE_SECRET_KEY', 'sk_test_COLOCAR_AQUI');
 define('STRIPE_WEBHOOK_SECRET', 'whsec_COLOCAR_AQUI');
+define('CRON_CHAVE', 'COLOCAR_AQUI');
