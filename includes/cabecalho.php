@@ -29,6 +29,7 @@ $titulo_completo = !empty($titulo_pagina) ? $titulo_pagina . ' — ' . NOME_SITE
                 <a href="<?= e(url('carrinho.php')) ?>">Carrinho<?php if (carrinho_contar() > 0): ?> <span class="contador"><?= carrinho_contar() ?></span><?php endif; ?></a>
                 <?php if (esta_autenticado()): ?>
                     <span class="saudacao">Olá, <?= e(utilizador_atual()['nome']) ?></span>
+                    <a href="<?= e(url('minhas_encomendas.php')) ?>">As minhas encomendas</a>
                     <?php if (e_admin()): ?>
                         <a href="<?= e(url('admin/index.php')) ?>">Administração</a>
                     <?php endif; ?>
