@@ -1,13 +1,11 @@
 <?php
-/*
- * dados/artigos.php — consultas aos artigos (usa a vista v_catalogo)
- */
+
 if (!defined('VYNILICA')) {
     http_response_code(403);
     exit('Acesso negado.');
 }
 
-/** Os artigos disponíveis mais caros, para o carrossel da página inicial. */
+/** Os artigos disponíveis mais caros (as "raridades"), para o carrossel da página inicial. */
 function artigos_destaque(PDO $pdo, int $limite = 5): array
 {
     $st = $pdo->prepare(
@@ -81,4 +79,73 @@ function artigos_por_ids(PDO $pdo, array $ids): array
         $porId[(int) $linha['id']] = $linha;
     }
     return $porId;
+}
+
+/** Todos os vinis (qualquer estado) para a tabela da administração. */
+function artigos_admin_lista(PDO $pdo): array
+{
+    return $pdo->query(
+        'SELECT a.id, a.titulo, a.artista, a.preco, a.conservacao, a.disponibilidade, a.imagem, c.nome AS categoria
+         FROM artigos a JOIN categorias c ON c.id = a.categoria_id
+         ORDER BY a.id DESC'
+    )->fetchAll();
+}
+
+/** Um vinil tal como está na tabela (com categoria_id), para preencher o formulário de edição. */
+function artigo_para_edicao(PDO $pdo, int $id): ?array
+{
+    $st = $pdo->prepare(
+        'SELECT id, categoria_id, titulo, artista, ano_edicao, descricao, preco, conservacao, imagem, disponibilidade
+         FROM artigos WHERE id = ?'
+    );
+    $st->execute([$id]);
+    $linha = $st->fetch();
+    return $linha ?: null;
+}
+
+/** Cria um vinil (nasce 'disponivel') e devolve o id. $d: categoria_id, titulo, artista, ano_edicao, descricao, preco, conservacao, imagem. */
+function artigo_criar(PDO $pdo, array $d): int
+{
+    $pdo->prepare(
+        'INSERT INTO artigos (categoria_id, titulo, artista, ano_edicao, descricao, preco, conservacao, imagem)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+    )->execute([$d['categoria_id'], $d['titulo'], $d['artista'], $d['ano_edicao'], $d['descricao'], $d['preco'], $d['conservacao'], $d['imagem']]);
+    return (int) $pdo->lastInsertId();
+}
+
+/** Atualiza um vinil. O "AND disponibilidade = 'disponivel'" impede alterar um vinil que entretanto foi reservado. */
+function artigo_atualizar(PDO $pdo, int $id, array $d): void
+{
+    $st = $pdo->prepare(
+        "UPDATE artigos
+         SET categoria_id = ?, titulo = ?, artista = ?, ano_edicao = ?, descricao = ?, preco = ?, conservacao = ?, imagem = ?
+         WHERE id = ? AND disponibilidade = 'disponivel'"
+    );
+    $st->execute([$d['categoria_id'], $d['titulo'], $d['artista'], $d['ano_edicao'], $d['descricao'], $d['preco'], $d['conservacao'], $d['imagem'], $id]);
+}
+
+/** True se o vinil aparece em alguma encomenda (nesse caso não se pode eliminar: há histórico). */
+function artigo_tem_encomendas(PDO $pdo, int $id): bool
+{
+    $st = $pdo->prepare('SELECT 1 FROM encomenda_itens WHERE artigo_id = ? LIMIT 1');
+    $st->execute([$id]);
+    return $st->fetchColumn() !== false;
+}
+
+/** Elimina um vinil disponível. Devolve true se eliminou. */
+function artigo_eliminar(PDO $pdo, int $id): bool
+{
+    $st = $pdo->prepare("DELETE FROM artigos WHERE id = ? AND disponibilidade = 'disponivel'");
+    $st->execute([$id]);
+    return $st->rowCount() === 1;
+}
+
+/** ['disponivel' => n, 'reservado' => n, 'vendido' => n] */
+function artigos_contagem_por_estado(PDO $pdo): array
+{
+    $contagem = ['disponivel' => 0, 'reservado' => 0, 'vendido' => 0];
+    foreach ($pdo->query('SELECT disponibilidade, COUNT(*) AS n FROM artigos GROUP BY disponibilidade')->fetchAll() as $l) {
+        $contagem[$l['disponibilidade']] = (int) $l['n'];
+    }
+    return $contagem;
 }

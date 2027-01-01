@@ -17,6 +17,9 @@ const RESERVA_LOCAL_MINUTOS  = 36;   // folga de 5 minutos: a nossa reserva só 
 
 /**
  * Cria a encomenda 'pendente' e reserva os vinis, tudo numa só transação.
+ * O SELECT ... FOR UPDATE bloqueia as linhas dos vinis: se dois clientes tentarem o mesmo vinil
+ * ao mesmo tempo, o segundo espera, vê 'reservado' e é recusado.
+ * Devolve ['id', 'total_centimos', 'itens'] ou ['erro' => ..., 'indisponiveis' => [ids]].
  */
 function encomenda_criar_pendente(PDO $pdo, int $utilizadorId, array $artigoIds, string $morada): array
 {
@@ -257,4 +260,41 @@ function recibo_enviar(PDO $pdo, int $encomendaId): bool
         . '<p>(Pagamento em modo de teste: não foi cobrado dinheiro real.)</p>';
 
     return enviarMail($enc['email'], 'Recibo da encomenda n.º ' . (int) $enc['id'] . ' — ' . NOME_SITE, $corpo);
+}
+
+/** ['pendente' => n, 'paga' => n, 'falhada' => n, 'expirada' => n] */
+function encomendas_contagem_por_estado(PDO $pdo): array
+{
+    $contagem = ['pendente' => 0, 'paga' => 0, 'falhada' => 0, 'expirada' => 0];
+    foreach ($pdo->query('SELECT estado, COUNT(*) AS n FROM encomendas GROUP BY estado')->fetchAll() as $l) {
+        $contagem[$l['estado']] = (int) $l['n'];
+    }
+    return $contagem;
+}
+
+/** Soma das encomendas pagas, em cêntimos. */
+function total_vendido_centimos(PDO $pdo): int
+{
+    return (int) round(((float) $pdo->query("SELECT COALESCE(SUM(total), 0) FROM encomendas WHERE estado = 'paga'")->fetchColumn()) * 100);
+}
+
+/** Encomendas de todos os clientes (opcionalmente só de um estado), com o nome dos vinis. */
+function encomendas_admin_lista(PDO $pdo, ?string $estado = null): array
+{
+    $sql = "SELECT e.id, e.total, e.estado, e.criado_em, e.pago_em, e.morada_envio, u.nome, u.email,
+                   GROUP_CONCAT(a.titulo ORDER BY a.id SEPARATOR ' · ') AS vinis
+            FROM encomendas e
+            JOIN utilizadores u ON u.id = e.utilizador_id
+            LEFT JOIN encomenda_itens i ON i.encomenda_id = e.id
+            LEFT JOIN artigos a ON a.id = i.artigo_id";
+    $params = [];
+    if ($estado !== null) {
+        $sql .= ' WHERE e.estado = ?';
+        $params[] = $estado;
+    }
+    $sql .= ' GROUP BY e.id ORDER BY e.id DESC LIMIT 200';
+
+    $st = $pdo->prepare($sql);
+    $st->execute($params);
+    return $st->fetchAll();
 }
