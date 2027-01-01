@@ -8,3 +8,6 @@ Thumbs.db
 *.log
 # Emails registados em local (contêm links de teste)
 logs/
+# Imagens carregadas pelo administrador (ficam só no servidor)
+uploads/*
+!uploads/.htaccessb
