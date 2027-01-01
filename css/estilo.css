@@ -358,3 +358,31 @@ textarea { resize: vertical; }
 .encomenda header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: .5rem; }
 .encomenda h3 { margin: 0; }
 .encomenda-expirada, .encomenda-falhada { opacity: .7; }
+
+/* ---------- Administração ---------- */
+.menu-admin { display: flex; gap: .5rem; margin: 1rem 0 1.5rem; border-bottom: 1px solid var(--borda); }
+.menu-admin a { padding: .5rem 1rem; text-decoration: none; color: var(--texto-suave); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.menu-admin a:hover { color: var(--texto); }
+.menu-admin a.ativo { color: var(--dourado); border-bottom-color: var(--dourado); }
+
+.estatisticas { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.estatistica { max-width: none; }
+.estatistica h3 { margin-top: 0; }
+.estatistica p { margin: .25rem 0; }
+.estatistica strong { font-family: var(--serif); font-size: 1.5rem; color: var(--dourado); }
+.estatistica-valor { font-family: var(--serif); font-size: 2rem; }
+
+.tabela-rolar { overflow-x: auto; }
+.tabela { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.tabela th { text-align: left; color: var(--texto-suave); font-weight: 500; letter-spacing: .05em; padding: .6rem .75rem; border-bottom: 2px solid var(--dourado); }
+.tabela td { padding: .75rem; border-bottom: 1px solid var(--borda); vertical-align: top; }
+.tabela small { color: var(--texto-suave); }
+.tabela .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+
+.formulario-largo { max-width: 680px; }
+.linha-campos { display: grid; gap: 0 1rem; grid-template-columns: 1fr 1fr; }
+.imagem-atual { width: 120px; margin: .5rem 0; }
+.imagem-atual .disco, .imagem-atual .capa { display: block; width: 100%; height: auto; }
+.opcao { display: flex; align-items: center; gap: .5rem; margin: .25rem 0 .5rem; }
+input[type="file"] { width: 100%; color: var(--texto-suave); }
+@media (max-width: 559px) { .linha-campos { grid-template-columns: 1fr; } }
